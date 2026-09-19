@@ -1,0 +1,16 @@
+schema=phase2-primitives-v1
+records=583
+record_bytes=33
+result_bytes=32
+input_bytes=19239
+input_sha256=f001ad417c4c93eca58a322f4d5931cf49b967e26a5967b0d8b472ec27ed701b
+expected_bytes=18656
+expected_sha256=2f6145d4b81fd76d611df7ba74c195e489c1aab277882f856d6d8060eafe8779
+operation_24_safe_log=62
+operation_25_sqrt_fast=61
+operation_26_sincos=113
+operation_27_gaussian=68
+operation_28_shuffle8=93
+operation_29_loss_text=68
+operation_30_round_f12=117
+operation_31_compute_pi=1

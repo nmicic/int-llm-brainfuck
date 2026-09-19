@@ -1,0 +1,23 @@
+LANE brainfuck sample_hash=26aabb4944273a6e logits_hash=b9b002b2a354e647 steps=126
+SAMPLE 01 kelili
+SAMPLE 02 kanza
+SAMPLE 03 jalian
+SAMPLE 04 leylya
+SAMPLE 05 alenah
+SAMPLE 06 analin
+SAMPLE 07 sharl
+SAMPLE 08 azely
+SAMPLE 09 somar
+SAMPLE 10 daeir
+SAMPLE 11 kaity
+SAMPLE 12 elalia
+SAMPLE 13 amich
+SAMPLE 14 darre
+SAMPLE 15 ahayn
+SAMPLE 16 kele
+SAMPLE 17 atili
+SAMPLE 18 manel
+SAMPLE 19 keenan
+SAMPLE 20 conna
+BF_GATE=FAIL
+

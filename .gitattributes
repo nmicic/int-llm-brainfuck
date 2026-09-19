@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.bf text eol=lf
+*.mgw binary
+*.mgwi binary
+

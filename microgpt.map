@@ -1,0 +1,84 @@
+# Phase 1 Brainfuck tape map
+tape_cells=4194304
+name	start	end_exclusive	length	type	lifetime
+mgwi_image	0	29944	29944	raw bytes; F12=int16, metadata=int64	entire inference
+model_error	32768	32769	1	boolean byte	model validation
+valid_path	32769	32770	1	boolean byte	model validation
+output_byte	32770	32771	1	byte	formatting
+borrowed_payload_save	32771	32772	1	byte	model validation
+token_id	32772	32773	1	u8	sampling
+position	32773	32774	1	u8	sampling
+sample_index	32774	32775	1	u8	sampling
+step_count	32775	32779	4	u32 little-endian	sampling
+sample_hash	32779	32787	8	u64 little-endian	sampling
+logit_hash	32787	32795	8	u64 little-endian	sampling
+x	32800	33056	256	32 x Q16.48	forward position
+tmp	33056	34080	1024	128 x Q16.48	forward position
+residual	34080	34336	256	32 x Q16.48	forward layer
+xn	34336	34592	256	32 x Q16.48	forward layer
+q	34592	34848	256	32 x Q16.48	forward layer
+k	34848	35104	256	32 x Q16.48	forward layer
+v	35104	35360	256	32 x Q16.48	forward layer
+attention_out	35360	35616	256	32 x Q16.48	forward layer
+attention_logits	35616	35680	64	8 x Q16.48	attention head
+mlp_norm	35680	35936	256	32 x Q16.48	forward layer
+mlp_hidden	35936	36960	1024	128 x Q16.48	forward layer
+logits	36960	37176	216	27 x Q16.48	sampling position
+probabilities	37176	37392	216	27 x Q16.48	sampling position
+key_cache	37392	39440	2048	8 x 32 Q16.48	sample
+value_cache	39440	41488	2048	8 x 32 Q16.48	sample
+arith_a	41488	41504	16	signed 128-bit little-endian	primitive scratch
+arith_b	41504	41520	16	signed 128-bit little-endian	primitive scratch
+arith_result	41520	41536	16	signed 128-bit little-endian	primitive scratch
+arith_scratch	41536	45632	4096	typed byte scratch	primitive calls
+embedding_controls	45632	45698	66	traveling markers at stride two	embedding
+embedding_lanes	45698	52034	6336	96 byte lanes	embedding
+rms_controls	52034	52298	264	traveling markers at stride eight	RMSNorm
+rms_lanes	52304	102992	50688	192 byte lanes	RMSNorm
+matrix32_outer_controls	102992	111185	8193	traveling row markers at packed-row stride	32-column packed linear layers
+matrix32_inner_controls	111186	119379	8193	traveling column markers at stride two	32-column packed linear layers
+matrix32_sliding_scratch	119380	137140	17760	144 overlapping traveling byte lanes	32-column packed linear layers
+matrix32_row_outputs	137140	145340	8200	eight result bytes per row-stride record	32-column packed linear layers
+matrix_weight_buffer	145340	153532	8192	raw packed int16 tensor bytes	matrix job
+matrix_copy_controls	153532	161725	8193	traveling byte-copy markers	matrix job
+matrix_copy_temporary	161726	169919	8193	parallel byte-copy temporary lane	matrix job
+matrix_job_control	169919	169920	1	u8 countdown	matrix sequence
+matrix_job_phase	169920	169921	1	u8 ordinal	matrix sequence
+matrix128_outer_controls	169922	178115	8193	traveling row markers at packed-row stride	128-column packed linear layer
+matrix128_inner_controls	178116	186309	8193	traveling column markers at stride two	128-column packed linear layer
+matrix128_sliding_scratch	186310	231910	45600	144 overlapping traveling byte lanes	128-column packed linear layer
+matrix128_row_outputs	231910	240110	8200	eight result bytes per row-stride record	128-column packed linear layer
+attention_outer_controls	240112	240369	257	traveling head markers	position-zero attention
+attention_dot_controls	240376	240633	257	traveling dot markers	position-zero attention
+attention_value_controls	240640	240897	257	traveling value markers	position-zero attention
+attention_sliding_scratch	240904	268872	27968	384 overlapping byte lanes	position-zero attention
+attention_trace	268872	269128	256	four records of seven Q16.48 words	trace diagnostic
+dynamic_attention_head_controls	269128	269385	257	traveling head markers	runtime causal attention
+dynamic_attention_sequence_controls	269392	271504	2112	traveling sequence markers	runtime causal attention
+dynamic_attention_inner_controls	271504	273616	2112	traveling head-element markers	runtime causal attention
+dynamic_attention_active_flags	273616	275728	2112	runtime causal source flags	runtime causal attention
+dynamic_attention_q_replica	275728	278096	2368	Q replicated by causal source	runtime causal attention
+dynamic_attention_scores	278096	280208	2112	Q16.48 score records	runtime causal attention
+dynamic_attention_weights	280208	282320	2112	Q16.48 normalized weight records	runtime causal attention
+dynamic_attention_scratch	282320	419856	137536	512 overlapping byte lanes	runtime causal attention
+vector128_controls	419856	420888	1032	traveling markers at stride eight	MLP ReLU
+vector128_lanes	420888	486936	66048	64 byte lanes	MLP ReLU
+sampling_controls	486936	487160	224	traveling byte/word markers	softmax and sampling
+sampling_lanes	487160	573176	86016	384 byte lanes	softmax and sampling
+sampling_trace_token	573176	573184	8	selected token as uint64	trace diagnostic
+runtime_token_row	573184	573248	64	32 packed signed-int16 embedding codes	forward position
+runtime_position_row	573248	573312	64	32 packed signed-int16 embedding codes	forward position
+runtime_tokenizer_row	573312	573320	8	raw tokenizer int64 record	sample character
+current_name	573320	573328	8	up to eight tokenizer bytes	one sample
+current_name_length	573328	573329	1	u8 sampled-name length	one sample
+sample_names	573329	573489	160	20 fixed-width sampled-name records	complete inference
+sample_lengths	573489	573509	20	u8 sampled-name lengths	complete inference
+sample_remaining	573509	573510	1	u8 countdown	sample loop
+generation_active	573510	573511	1	boolean byte	one sample
+positions_remaining	573511	573512	1	u8 countdown	one sample
+sample_hash_hex	573512	573528	16	lowercase hexadecimal bytes	output formatting
+logit_hash_hex	573528	573544	16	lowercase hexadecimal bytes	output formatting
+step_digits	573544	573564	20	unsigned decimal bytes	output formatting
+step_digits_length	573564	573565	1	u8 decimal length	output formatting
+gate_result	573565	573566	1	boolean byte	positive-pin comparison
+allocated_high_water_exclusive=573566
