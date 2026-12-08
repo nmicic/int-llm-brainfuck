@@ -1,25 +1,10 @@
 # int-llm-brainfuck
 
-A specification and verified reference corpus for bit-exact Q16.48 MicroGPT
-inference and training in Brainfuck, with uniform-F12 stored weights and
-canonical MGW checkpoints.
+**This repository generates two Brainfuck programs, one for integer MicroGPT inference and one for end-to-end training.** On the generic Linux x86-64 runner, the trainer reproduced the C reference’s full 5,000-step transcript, wide checkpoint and F12 checkpoint. The inference and training programs occupy 16.4 GB and 210.3 GB respectively. [Completed inference run](reference/phase1-verification-results.log) · [Completed training run](reference/phase2-verification-results.log)
 
-> **Status:** Phase 1 inference is implemented and passed the complete,
-> unweakened `make verify` gate on the final generic optimized runner on
-> 2026-08-29. Phase 2 training is also complete. On 2026-09-18, the generated
-> Brainfuck trainer passed the exact 5,000-step transcript, wide-checkpoint,
-> F12-checkpoint, and independent-F12-conversion gate on the generic Linux
-> x86-64 runner. All earlier Phase 2 component, stop-after-1, stop-after-20,
-> and final-model sampling gates also pass. Superseded failed attempts remain
-> recorded as failures rather than being relabeled.
-> Exact completed-gate evidence is preserved in
-> `reference/phase1-verification-results.log` and
-> `reference/phase2-verification-results.log`.
+Run `make test-tools` with Python 3 to check the generators and fixtures from a fresh clone. The full programs can be regenerated from the published sources. The training log records the independently replayed evidence digest `5615dfba0f75534d254d044f16380e3d870f23f955c3c0a427b7891cfc9edc0f`. [C reference](https://github.com/nmicic/int-llm) · [Article on the three implementations](https://dev.to/nmicic/the-same-gpt-in-sql-postscript-and-brainfuck-byte-for-byte-59lc)
 
-> **Phase 2 publication label:** bit-exact implementation with complete
-> end-to-end validation. The independently replayed final evidence seal has
-> SHA-256
-> `5615dfba0f75534d254d044f16380e3d870f23f955c3c0a427b7891cfc9edc0f`.
+**Nenad Micic, Belgium** · [LinkedIn](https://be.linkedin.com/in/nenadmicic) · [ORCID](https://orcid.org/0009-0005-6816-8621) · [Citation and BibTeX](citation.md)
 
 The Phase 1 computational artifact uses only Brainfuck's eight commands, and
 the Phase 2 artifact is held to the same boundary. A repository-owned
@@ -29,13 +14,7 @@ the program.
 
 ## About this repository
 
-This is a hobby experiment: MicroGPT inference and training carried out in
-Brainfuck because it is amusing and technically interesting. It is not a
-production ML framework or a practical way to train anything. The exactness
-claims above are real and the evidence is preserved; the engineering around
-them is deliberately absurd.
-
-It was also developed and tested end to end by AI, which seems worth stating
+The implementation was developed and tested end to end by AI, which seems worth stating
 plainly, even if by 2026 the more unusual claim would be a project that is
 not AI-assisted. Correctness does not rest on that, however: every gate
 compares Brainfuck output byte for byte against an independent C oracle, and
@@ -294,6 +273,18 @@ The Q16.48 C behavior is pinned to
 See `SPEC.md` for the normative implementation contract,
 `model/README.md` for container details, and `reference/README.md` for the
 oracle corpus.
+
+## Related int-llm repositories
+
+| Repository | Contribution |
+| --- | --- |
+| [int-llm](https://github.com/nmicic/int-llm) | Provides the Q16.48 C reference for end-to-end MicroGPT training and TinyLlama-1.1B inference. |
+| [int-llm-precision-ladder](https://github.com/nmicic/int-llm-precision-ladder) | Converts TinyLlama to mixed F11/F12 two-byte weights and checks its greedy choices against the Q16.48 reference. |
+| [int-llm-q16-16](https://github.com/nmicic/int-llm-q16-16) | Measures how narrowing parameters, gradients and Adam moments changes MicroGPT training memory and held-out loss. |
+| [int-llm-coordinate-permutation](https://github.com/nmicic/int-llm-coordinate-permutation) | Tests reversible changes to token, neuron, attention-head and residual-coordinate order in Llama checkpoints. |
+| [int-llm-sql](https://github.com/nmicic/int-llm-sql) | Runs integer MicroGPT inference inside SQLite and compares the generated output with the C reference. |
+| [int-llm-postscript](https://github.com/nmicic/int-llm-postscript) | Trains and samples MicroGPT in PostScript, reproducing the integer C checkpoint and training output byte for byte. |
+| [int-llm-viz](https://github.com/nmicic/int-llm-viz) | Shows the weights in a browser and replays all 122 recorded MicroGPT inference steps using BigInt. |
 
 ## License
 

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use int-llm-brainfuck, please cite this software revision."
+type: software
+title: "Generating Brainfuck programs for integer MicroGPT training and inference (int-llm-brainfuck)"
+authors:
+  - family-names: "Mićić"
+    given-names: "Nenad"
+    orcid: "https://orcid.org/0009-0005-6816-8621"
+repository-code: "https://github.com/nmicic/int-llm-brainfuck"
+commit: "27c7c12bfa789c06b6fa4317161fb410b7ae4d90"
+url: "https://github.com/nmicic/int-llm-brainfuck/tree/27c7c12bfa789c06b6fa4317161fb410b7ae4d90"
+license: Apache-2.0
+abstract: >-
+  This software generates Brainfuck programs for Q16.48 MicroGPT inference
+  and end-to-end training. The 5,000-step trainer reproduced the C loss
+  transcript and the wide and F12 checkpoints. The repository includes the
+  generators, interpreter, fixtures and verification logs.
+keywords:
+  - Brainfuck
+  - code generation
+  - MicroGPT
+  - model training
+  - integer inference
